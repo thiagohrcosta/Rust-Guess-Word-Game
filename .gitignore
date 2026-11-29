@@ -1,0 +1,12 @@
+# Rust build output
+/target
+
+# Environment and secrets
+.env
+.env.*
+
+# Editor and OS files
+*.swp
+*~
+.DS_Store
+Thumbs.db

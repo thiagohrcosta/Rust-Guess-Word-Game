@@ -105,6 +105,10 @@ jobs:
     if: always()
     needs: [fmt, clippy, test, msrv, docs, audit]
     runs-on: ubuntu-latest
+    # No checkout here, so backend/ does not exist: run from the workspace root.
+    defaults:
+      run:
+        working-directory: .
     steps:
       - name: Fail if any required job failed or was cancelled
         if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')

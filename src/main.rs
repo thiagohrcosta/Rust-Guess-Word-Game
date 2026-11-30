@@ -1,13 +1,11 @@
-use std::io;
 use rand::seq::IndexedRandom;
+use std::io;
 fn main() {
     let words = vec!["Ball", "Bat", "Glove", "Racket"];
     let mut typed_letters: Vec<char> = Vec::new();
     let mut life: u8 = 3;
 
-    let selected_word: String;
-
-    selected_word = find_next_word(words);
+    let selected_word: String = find_next_word(words);
 
     let formatted_selected_word: Vec<char> = selected_word.to_lowercase().chars().collect();
     let selected_word_length = selected_word.chars().count();
@@ -46,8 +44,6 @@ fn main() {
             }
 
             add_typed_letters(&mut typed_letters, &guess);
-
-
 
             println!("You selected the letter: {guess}");
             println!("You are correct!");
@@ -99,16 +95,13 @@ fn final_message(life: u8) {
 
 fn find_next_word(words: Vec<&str>) -> String {
     let mut rng = rand::rng();
-    let selected_word: String;
 
-    if let Some(word) = words.choose(&mut rng) {
-        selected_word = word.to_string();
-        return selected_word;
-    } else {
-        panic!("Words list is empty or other error!");
+    match words.choose(&mut rng) {
+        Some(word) => word.to_string(),
+        None => panic!("Words list is empty or other error!"),
     }
 }
 
-fn add_typed_letters(typed_letters: &mut Vec<char>, guess: &String) {
+fn add_typed_letters(typed_letters: &mut Vec<char>, guess: &str) {
     typed_letters.push(guess.trim().to_lowercase().chars().next().unwrap());
 }

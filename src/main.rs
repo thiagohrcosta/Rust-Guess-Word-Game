@@ -29,23 +29,26 @@ fn main() {
             continue;
         }
 
-        let formatted_guessed_word = guess.trim().to_lowercase().chars().next().unwrap();
+        // Safe to unwrap: char_is_allowed guarantees exactly one character.
+        let letter = input.to_lowercase().chars().next().unwrap();
 
-        if typed_letters.contains(&formatted_guessed_word) {
-            println!("You already type: {formatted_guessed_word}");
+        if typed_letters.contains(&letter) {
+            println!("You already type: {letter}");
             continue;
         }
 
-        if formatted_selected_word.contains(&formatted_guessed_word) {
-            for (i, c) in formatted_selected_word.iter().enumerate() {
-                if *c == formatted_guessed_word {
-                    hidden_words[i] = formatted_guessed_word;
-                }
+        typed_letters.push(letter);
+
+        let mut found = false;
+        for (i, c) in formatted_selected_word.iter().enumerate() {
+            if *c == letter {
+                hidden_words[i] = letter;
+                found = true;
             }
+        }
 
-            add_typed_letters(&mut typed_letters, &guess);
-
-            println!("You selected the letter: {guess}");
+        if found {
+            println!("You selected the letter: {letter}");
             println!("You are correct!");
 
             let printed_hidden_words: String = hidden_words.iter().collect();
@@ -53,7 +56,6 @@ fn main() {
             println!("The word that you are trying to guess is: {printed_hidden_words}");
         } else {
             life -= 1;
-            typed_letters.push(guess.trim().to_lowercase().chars().next().unwrap());
             println!("You lost 1 point of life");
             println!("You type a wrong letter!");
         }
@@ -100,8 +102,4 @@ fn find_next_word(words: Vec<&str>) -> String {
         Some(word) => word.to_string(),
         None => panic!("Words list is empty or other error!"),
     }
-}
-
-fn add_typed_letters(typed_letters: &mut Vec<char>, guess: &str) {
-    typed_letters.push(guess.trim().to_lowercase().chars().next().unwrap());
 }

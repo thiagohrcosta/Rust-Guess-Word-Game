@@ -29,7 +29,6 @@ fn main() {
             continue;
         }
 
-        // Safe to unwrap: char_is_allowed guarantees exactly one character.
         let letter = input.to_lowercase().chars().next().unwrap();
 
         if typed_letters.contains(&letter) {

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="banner.png" alt="Guess the Word: a terminal word guessing game in Rust" width="100%">
+  <img src="docs/home-demo.gif" alt="Animated home page: a pixel-art crab walks to the keyboard, types R-U-S-T and jumps onto the PLAY NOW button" width="100%">
 </p>
 
 # Guessing Game (Rust)

@@ -5,4 +5,4 @@ edition = "2024"
 rust-version = "1.85"
 
 [dependencies]
-rand = "0.9"
+rand = "0.10"

@@ -1,0 +1,76 @@
+.hero {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+  text-align: center;
+}
+.badge {
+  padding: 5px 18px;
+  border: 2px solid var(--color-orange);
+  border-radius: 6px;
+  background: rgba(20, 10, 20, 0.7);
+  box-shadow: 0 0 14px rgba(255, 122, 26, 0.25);
+  font-family: var(--font-arcade);
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+}
+.title {
+  margin: 12px 0 0;
+  color: #fbefe0;
+  font-size: 92px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-shadow:
+    0 5px 0 #3c2b52,
+    0 0 40px rgba(255, 210, 160, 0.12);
+}
+.title span {
+  color: var(--color-orange);
+  text-shadow:
+    0 5px 0 #6a2705,
+    0 0 30px rgba(255, 122, 26, 0.55);
+  animation: glow 3s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  to {
+    text-shadow:
+      0 5px 0 #6a2705,
+      0 0 46px rgba(255, 140, 40, 0.85);
+  }
+}
+/* Leaves room above the buttons for the crab to stand on PLAY NOW. */
+.subtitle {
+  margin: 10px 0 58px;
+  color: #ece6f8;
+  font-size: 25px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+}
+.built {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 0;
+  color: #cfc9e2;
+  font-family: var(--font-arcade);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 759px) {
+  .title {
+    font-size: 44px;
+  }
+  .subtitle {
+    font-size: 18px;
+  }
+}

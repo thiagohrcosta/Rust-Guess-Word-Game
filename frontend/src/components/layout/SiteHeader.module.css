@@ -1,0 +1,87 @@
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 72px;
+  background: rgba(9, 9, 26, 0.78);
+  /* Full-bleed background while the content stays centred. */
+  box-shadow: 0 0 0 100vmax rgba(9, 9, 26, 0.78);
+  clip-path: inset(0 -100vmax);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.logo {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding-left: 3px;
+  border: 4px dashed #2a1206;
+  border-radius: 50%;
+  outline: 3px solid var(--color-orange);
+  background: radial-gradient(circle at 35% 30%, #ffa04d, var(--color-orange-deep));
+  color: #2a1206;
+  font-family: var(--font-arcade);
+  font-size: 22px;
+  animation: spin 18s linear infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.brandText {
+  display: flex;
+  flex-direction: column;
+  padding-left: 14px;
+  border-left: 2px solid var(--color-orange);
+}
+.brandText strong {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.03em;
+}
+.brandText em {
+  font-style: normal;
+  color: var(--color-orange);
+}
+.brandText small {
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.nav {
+  display: flex;
+  gap: 38px;
+}
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-arcade);
+  font-size: 11px;
+  line-height: 1;
+  transition:
+    color 0.15s,
+    transform 0.15s;
+}
+.nav a:hover {
+  color: var(--color-orange-soft);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 759px) {
+  .nav,
+  .download,
+  .brandText small {
+    display: none;
+  }
+}

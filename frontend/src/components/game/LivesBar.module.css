@@ -1,0 +1,23 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-family: var(--font-arcade);
+  font-size: 12px;
+}
+.hearts {
+  display: flex;
+  gap: 4px;
+}
+@media (max-width: 759px) {
+  .bar {
+    gap: 8px;
+    font-size: 9px;
+  }
+}
+
+.separator {
+  margin: 0 12px;
+  color: #5a5e88;
+}

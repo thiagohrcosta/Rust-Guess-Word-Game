@@ -1,0 +1,58 @@
+/*
+ * The stage is laid out at design size and scaled by --fit (set in <head>,
+ * see lib/stage.ts), so the whole page fits in 100vh like a game screen.
+ */
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: calc(100vw / var(--fit, 1));
+  height: calc(100dvh / var(--fit, 1));
+  transform: scale(var(--fit, 1));
+  transform-origin: 0 0;
+  background:
+    radial-gradient(ellipse 45% 35% at 86% 14%, rgba(255, 130, 60, 0.2), transparent 70%),
+    radial-gradient(ellipse 60% 30% at 30% 40%, rgba(120, 90, 200, 0.18), transparent 70%),
+    linear-gradient(180deg, #08081c 0%, #131238 30%, #251b4b 48%, #1b1538 64%, #0d0c22 100%);
+}
+
+.content {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 28px calc(var(--floor-h) + 26px);
+}
+
+.panels {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(250px, 300px) minmax(0, 1fr) minmax(250px, 300px);
+  gap: 22px;
+  min-height: 0;
+  margin-top: 22px;
+}
+
+/* Phones: no scaling, regular scrolling page. */
+@media (max-width: 759px) {
+  .stage {
+    width: auto;
+    height: auto;
+    min-height: 100dvh;
+    transform: none;
+  }
+  .content {
+    height: auto;
+    padding-inline: 14px;
+  }
+  .panels {
+    grid-template-columns: 1fr;
+  }
+  .arcade {
+    grid-row: 1;
+  }
+}

@@ -1,0 +1,32 @@
+.features {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 20px;
+}
+.features h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #2b2f55;
+  font-family: var(--font-arcade);
+  font-size: 16px;
+  font-weight: 400;
+}
+.features ul {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 12px;
+  margin: 12px 0 18px;
+  padding: 0;
+  list-style: none;
+  font-size: 18px;
+}
+.features li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}

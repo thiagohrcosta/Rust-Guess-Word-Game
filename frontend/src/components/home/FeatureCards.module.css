@@ -1,0 +1,46 @@
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+.card {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border: 2px solid #343861;
+  border-radius: 8px;
+  background: rgba(9, 10, 26, 0.6);
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+.card:hover {
+  border-color: var(--color-orange);
+  transform: translateX(3px);
+}
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid #474c7c;
+  border-radius: 6px;
+  background: #10122a;
+}
+.card strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.card small {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 1.2;
+}

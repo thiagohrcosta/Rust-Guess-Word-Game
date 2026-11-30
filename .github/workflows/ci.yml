@@ -1,4 +1,4 @@
-name: CI
+name: Backend CI
 
 on:
   pull_request:
@@ -20,6 +20,11 @@ env:
   RUSTFLAGS: -D warnings
   RUSTDOCFLAGS: -D warnings
 
+# The Rust project lives in backend/.
+defaults:
+  run:
+    working-directory: backend
+
 jobs:
   fmt:
     name: Rustfmt
@@ -40,6 +45,8 @@ jobs:
         with:
           components: clippy
       - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: backend
       - run: cargo clippy --locked --all-targets --all-features
 
   test:
@@ -53,6 +60,8 @@ jobs:
       - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: backend
       - run: cargo build --locked --all-targets
       - run: cargo test --locked --all-targets
 
@@ -65,6 +74,8 @@ jobs:
         with:
           toolchain: "1.85"
       - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: backend
       - run: cargo check --locked --all-targets
 
   docs:
@@ -74,6 +85,8 @@ jobs:
       - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: backend
       - run: cargo doc --locked --no-deps --document-private-items
 
   audit:
@@ -88,12 +101,16 @@ jobs:
 
   # Single required check for branch protection rules.
   ci-success:
-    name: CI success
+    name: Backend CI success
     if: always()
     needs: [fmt, clippy, test, msrv, docs, audit]
     runs-on: ubuntu-latest
+    # No checkout here, so backend/ does not exist: run from the workspace root.
+    defaults:
+      run:
+        working-directory: .
     steps:
       - name: Fail if any required job failed or was cancelled
         if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
         run: exit 1
-      - run: echo "All CI checks passed."
+      - run: echo "All backend CI checks passed."

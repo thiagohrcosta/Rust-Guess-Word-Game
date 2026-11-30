@@ -39,13 +39,38 @@ z
 You already type: z
 ```
 
+## Project structure
+
+This is a monorepo with two parts:
+
+```text
+.
+├── backend/    # Rust game (will become an HTTP API)
+└── frontend/   # Next.js web interface
+```
+
 ## Run it
+
+### Backend
 
 Requires Rust 1.85 or newer (the project uses edition 2024).
 
 ```bash
+cd backend
 cargo run
 ```
+
+### Frontend
+
+Requires Node.js 20.9 or newer.
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
 
 ## How it works
 
@@ -96,6 +121,7 @@ The goal was not the game itself, but working out how to represent and manipulat
 ## Tech
 
 - Rust (edition 2024)
+- Next.js (frontend)
 - [`rand`](https://crates.io/crates/rand) 0.9
 
 ## Notes on how I learned this

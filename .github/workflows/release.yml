@@ -37,9 +37,11 @@ jobs:
           targets: ${{ matrix.target }}
       - uses: Swatinem/rust-cache@v2
         with:
+          workspaces: backend
           key: ${{ matrix.target }}
 
       - name: Build release binary
+        working-directory: backend
         run: cargo build --locked --release --target ${{ matrix.target }}
 
       - name: Package (Unix)
@@ -47,7 +49,7 @@ jobs:
         shell: bash
         run: |
           ARCHIVE="${BIN_NAME}-${GITHUB_REF_NAME}-${{ matrix.target }}.tar.gz"
-          tar -czf "$ARCHIVE" -C "target/${{ matrix.target }}/release" "$BIN_NAME" \
+          tar -czf "$ARCHIVE" -C "backend/target/${{ matrix.target }}/release" "$BIN_NAME" \
             -C "$GITHUB_WORKSPACE" README.md
           shasum -a 256 "$ARCHIVE" > "$ARCHIVE.sha256"
           echo "ASSET=$ARCHIVE" >> "$GITHUB_ENV"
@@ -57,7 +59,7 @@ jobs:
         shell: pwsh
         run: |
           $archive = "$env:BIN_NAME-$env:GITHUB_REF_NAME-${{ matrix.target }}.zip"
-          Compress-Archive -Path "target/${{ matrix.target }}/release/$env:BIN_NAME.exe", README.md -DestinationPath $archive
+          Compress-Archive -Path "backend/target/${{ matrix.target }}/release/$env:BIN_NAME.exe", README.md -DestinationPath $archive
           $hash = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLower()
           "$hash  $archive" | Out-File -Encoding ascii "$archive.sha256"
           "ASSET=$archive" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV

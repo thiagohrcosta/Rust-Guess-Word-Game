@@ -45,11 +45,27 @@ This is a monorepo with two parts:
 
 ```text
 .
-├── backend/    # Rust game (will become an HTTP API)
-└── frontend/   # Next.js web interface
+├── backend/            # Rust game (will become an HTTP API)
+├── frontend/           # Next.js web interface
+└── docker-compose.yml  # Runs both for development
 ```
 
 ## Run it
+
+### With Docker (backend + frontend together)
+
+Requires Docker with Compose v2 (on Windows, Docker Desktop with WSL integration turned on).
+
+```bash
+docker compose up --build
+```
+
+- Frontend: http://localhost:3000 (Next.js dev server, reloads on save)
+- Backend: port 8080, rebuilt and restarted by `watchexec` when a `.rs` file or `Cargo.toml` changes
+
+While the backend is still a terminal game, play it inside the container with `docker attach guess-word-game-backend-1` (detach with `Ctrl+P`, `Ctrl+Q`). Once it becomes an HTTP API, it must listen on `0.0.0.0:8080`, not `127.0.0.1`, to be reachable from outside the container.
+
+After changing `frontend/package.json`, rebuild the image and refresh the `node_modules` volume with `docker compose up --build -V`.
 
 ### Backend
 

@@ -1,0 +1,38 @@
+# Development environment: `docker compose up` starts the Rust backend and the
+# Next.js frontend together, both with hot reload.
+name: guess-word-game
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./backend:/app
+      # Build output and downloaded crates live in volumes: faster than the
+      # bind mount, and they do not clash with a `cargo build` on the host.
+      - backend-target:/app/target
+      - cargo-registry:/usr/local/cargo/registry
+    # Keep stdin open so the current CLI game can be played with `docker attach`.
+    stdin_open: true
+    tty: true
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      # Read by the browser, so it points at the port published on the host.
+      NEXT_PUBLIC_API_URL: http://localhost:8080
+    volumes:
+      - ./frontend:/app
+      # Anonymous volumes keep the image's node_modules and the .next cache
+      # from being hidden by the bind mount above.
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - backend
+
+volumes:
+  backend-target:
+  cargo-registry:

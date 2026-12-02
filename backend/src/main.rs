@@ -1,3 +1,4 @@
+mod game;
 use rand::seq::IndexedRandom;
 use std::io;
 fn main() {
